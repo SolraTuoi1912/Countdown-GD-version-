@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cb1p8wcw8k1i6"]
+
+[ext_resource type="Script" uid="uid://cjijkyydy8q0n" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://dcx7wm4jjqbg0" path="res://Assets/player_body.png" id="2_vgqql"]
+[ext_resource type="Texture2D" uid="uid://br1emjnjb0c8f" path="res://Assets/player_eye_socket.png" id="3_fkybt"]
+[ext_resource type="Texture2D" uid="uid://dgnrpoosnaf6x" path="res://Assets/player_eye_ball.png" id="4_x3wgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikh62"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1191006083]
+texture_filter = 1
+script = ExtResource("1_v0iea")
+
+[node name="Visuals" type="CanvasGroup" parent="." unique_id=147595483]
+texture_filter = 1
+
+[node name="Body" type="Sprite2D" parent="Visuals" unique_id=2100566660]
+scale = Vector2(3, 3)
+texture = ExtResource("2_vgqql")
+
+[node name="LeftEye" type="Node2D" parent="Visuals" unique_id=1518328321]
+
+[node name="Socket" type="Sprite2D" parent="Visuals/LeftEye" unique_id=1153323884]
+texture_filter = 1
+position = Vector2(-10, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3_fkybt")
+hframes = 2
+
+[node name="Pupil" type="Sprite2D" parent="Visuals/LeftEye" unique_id=1190961077]
+texture_filter = 1
+position = Vector2(-11, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("4_x3wgy")
+
+[node name="RightEye" type="Node2D" parent="Visuals" unique_id=2123381270]
+
+[node name="Socket" type="Sprite2D" parent="Visuals/RightEye" unique_id=832752470]
+position = Vector2(23, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3_fkybt")
+hframes = 2
+
+[node name="Pupil" type="Sprite2D" parent="Visuals/RightEye" unique_id=774793671]
+position = Vector2(23, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("4_x3wgy")
+
+[node name="Fuse" type="Line2D" parent="Visuals" unique_id=1196453580]
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1535031891]
+position = Vector2(2, 28)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_ikh62")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2128351238]
+
+[node name="BlinkTimer" type="Timer" parent="." unique_id=895257358]
+
+[node name="FuseTimer" type="Timer" parent="." unique_id=506066086]
